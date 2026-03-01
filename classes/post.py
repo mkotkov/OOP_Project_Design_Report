@@ -1,5 +1,7 @@
 from .department import Department
 
 class Post (Department):
-    pass
+          
+     def __init__(self):
+        pass
 

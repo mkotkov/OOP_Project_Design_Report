@@ -6,4 +6,7 @@ class Order:
     result = 0
     consist = {}
 
+    def __init__(self):
+        pass
+
     
