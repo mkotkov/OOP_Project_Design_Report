@@ -1,10 +1,8 @@
 from core.game import Game
 
-
 def main ():
-    name = input("Yor name:")
     start_game_session = Game()
-    start_game_session.start_game(name)
+    start_game_session.start_game()
 
 if __name__ == "__main__":
     main()

@@ -1,22 +1,22 @@
 from enum import Enum
 
-class Location(Enum):
+class Navigation(Enum):
     POST = "post"
     WAREHOUSE = "warehouse"
     PORT = "port"
     DEFAULT = "office"
     
-LOCATIONS = {
-    "office": Location.DEFAULT,
-    "post": Location.POST,
-    "warehouse": Location.WAREHOUSE,
-    "port": Location.PORT
+DEPARTMENTS = {
+    "office": Navigation.DEFAULT,
+    "post": Navigation.POST,
+    "warehouse": Navigation.WAREHOUSE,
+    "port": Navigation.PORT
 }
 
 COMANDS = {
-    "goto": Location.DEFAULT,
-    "read": Location.POST,
-    "done": Location.WAREHOUSE,
-    "take": Location.PORT,
-    "send": Location.PORT
+    "goto": Navigation.DEFAULT,
+    "read": Navigation.POST,
+    "done": Navigation.WAREHOUSE,
+    "take": Navigation.PORT,
+    "send": Navigation.PORT
 }

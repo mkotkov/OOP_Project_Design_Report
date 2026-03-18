@@ -1,22 +1,21 @@
-from models.commands import Location
+from models.commands import DEPARTMENTS, Navigation
 
 
 class Manager:
     
-
     def __init__(self, name):
-        self._name = name
+        self.name = name
         self.orders = []
-        self.location = "office"
+        self._location = Navigation.DEFAULT
 
     @property
-    def manager_name(self):
-        return self._name
+    def location(self):
+        return self._location
     
-    def get_manager_name(self):
-        return self._name
-
+    def set_location(self, location: Navigation):
+        self._location = location
+    
     def choose_order(self, order):
         self.orders.append(order)
 
-
+    

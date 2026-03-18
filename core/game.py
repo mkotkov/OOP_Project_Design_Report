@@ -1,31 +1,43 @@
 from models.manager import Manager
-from models.commands import Location, LOCATIONS
+from classes.post import Post
+from models.commands import Navigation, DEPARTMENTS
 
 
 class Game:
-
     orders = 0
     completed_orders = 0
     failed_orders = 0
-    reputation = 0  
+    reputation = 0
 
-    def start_game(self, name):
-        self.manager = Manager(name)
+    def __init__(self):
+        self.manager = Manager(input("Yor name:"))
+        self.post = Post()
+        # self.port = Port()
+        # self. = 
+        
 
-        print(f"Hello {self.manager.manager_name}")
-        self.problem = 0
-        self.reputation = 100
+    def start_game(self):
+        print(f"Hello {self.manager.name}")
+        # self.problem = 0
+        # self.reputation = 100
 
         while True:
-            print(f"\nYou are in: {self.manager.location}")
-            command = input("Where we go?: ").lower()
-            self.change_location(command)
+            self.navigation()
 
-    def change_location(self, command):
-        location = LOCATIONS.get(command)
-
-        if location:
-            self.manager.location = location
-            print(f"You moved to {location}")
+    def navigation(self):
+        print(f"\nYou are in: {self.manager.location.value}")
+        command = input("> ").lower()
+        point = DEPARTMENTS.get(command) 
+        if command in DEPARTMENTS:
+            self.manager.set_location(point)
         else:
-            print("Unknown location")
+            self.handle_location_command(command)
+    
+    def handle_location_command(self, command):
+        if self.manager.location == Navigation.POST:
+            self.post.handle_commands(command)
+        elif self.manager.location == Navigation.PORT:
+            pass  
+        else:
+            print("Unknown command")
+    
