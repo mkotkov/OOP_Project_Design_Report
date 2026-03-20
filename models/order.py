@@ -2,17 +2,16 @@ from dataclasses import dataclass
 
 @dataclass
 class OrderPropertys:
-    id: int
-    reward: int
+    id: int   
     destination: str
+    status: str
+    lst_check = []
+    order_items = {str: int}
+    
 
 
 class Order(OrderPropertys):
-    cargo_type = ""
-    amount = 0
-    space_required = 0
-    status = 0
-
+   
     def __init__(self, deadline):
         self.deadline = deadline
 

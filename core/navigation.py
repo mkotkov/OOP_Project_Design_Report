@@ -13,7 +13,7 @@ DEPARTMENTS = {
     "port": Navigation.PORT
 }
 
-COMANDS = {
+COMANDS_mailbox = {
     "goto": Navigation.DEFAULT,
     "read": Navigation.POST,
     "done": Navigation.WAREHOUSE,
