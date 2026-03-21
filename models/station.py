@@ -1,9 +1,25 @@
+import random
+import threading
+import time
+
+from models.order import Order
+
+
 class Station():
-    orders = []
+    def __init__(self, post):
+        self.mailbox = post
+        self.running = True
 
-    
-    def __init__(self):
-        pass
+    def start(self):
+        thread = threading.Thread(target=self.run, daemon=True)
+        thread.start()
 
-    def create_order(self, order):
-        self.orders.append(order)
+    def run(self):
+        while self.running:
+            time.sleep(random.randint(5, 10))
+
+            order = Order()
+            order.order_create()
+
+            self.mailbox.add_order(order)
+            print("\n New order arrived!")

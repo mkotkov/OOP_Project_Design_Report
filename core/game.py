@@ -1,9 +1,5 @@
 import os
-from core.navigation import Navigation, DEPARTMENTS
-
-from models.manager import Manager
-from classes.post import Post
-
+from enums.navigation import Navigation, DEPARTMENTS
 
 
 class Game:
@@ -12,14 +8,15 @@ class Game:
     failed_orders = 0
     reputation = 0
 
-    def __init__(self):
-        self.manager = Manager(input("Yor name:"))
-        self.post = Post()
-        # self.port = Port()
-        # self. = 
+    def __init__(self, manager, post, warehouse, stations):
+        self.manager = manager
+        self.post = post
+        self.warehause = warehouse
+        self.station = stations(self.post)
         
 
     def start_game(self):
+        self.station.start()
         print(f"Hello {self.manager.name}")
         
         # self.problem = 0

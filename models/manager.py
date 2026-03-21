@@ -1,4 +1,4 @@
-from core.navigation import DEPARTMENTS, Navigation
+from enums.navigation import DEPARTMENTS, Navigation
 
 
 class Manager:
@@ -25,7 +25,6 @@ class Manager:
         self._location = location
     
     
-
     def choose_order(self, order):
         self.orders.append(order)
 

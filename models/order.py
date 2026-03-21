@@ -1,19 +1,30 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+import random
+
+from enums.item_types import ItemType
+
 
 @dataclass
 class OrderPropertys:
-    id: int   
-    destination: str
-    status: str
+    id: int = 0   
+    destination: str = ""
+    status: str = "NEW"
     lst_check = []
-    order_items = {str: int}
-    
+    order_items: dict = field(default_factory=dict)
 
 
 class Order(OrderPropertys):
-   
-    def __init__(self, deadline):
-        self.deadline = deadline
 
-    def is_expired(self):
-        del self
+    def order_create(self):
+       self.id = random.randint(1, 100)
+       self.destination = self.create_description()
+       self.generate_items()
+
+    def create_description(self):
+        return f"Deliver to station #{random.randint(1, 5)}"
+
+    def generate_items(self):
+        item = random.choice(list(ItemType))
+        amount = random.randint(1, 10)
+
+        self.order_items[item] = amount
