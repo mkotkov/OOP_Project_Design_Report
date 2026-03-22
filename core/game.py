@@ -1,5 +1,6 @@
 import os
 from enums.navigation import Navigation, DEPARTMENTS
+from utilities.clear_console import clear_console
 
 
 class Game:
@@ -26,20 +27,17 @@ class Game:
             self.navigation()
 
     def navigation(self):
-        print(f"\nYou are in: {self.manager.location.value}")
+
+
+
         command = input("> ").lower()
         point = DEPARTMENTS.get(command) 
         if command in DEPARTMENTS:
-            self.clear_console() 
-
-            print("+" + ("-" * 40), end="+\n")
-            print("|" + Navigation.POST.value.upper().center(40, ' ') + '|')
-            print("+" + ("-" * 40), end="+\n")
-            print("|" +" ".center(40, ' ') + '|')
-            print("|" +" ".center(40, ' ') + '|')
-            print("+" + ("-" * 40), end="+")
-
+            clear_console() 
             self.manager.set_location(point)
+            print("+" + ("-" * 40), end="+\n")
+            print("|" + self.manager.location.value.upper().center(40, ' ') + '|')
+            print("+" + ("-" * 40), end="+\n")
         else:
             self.handle_location_command(command)
     
@@ -51,5 +49,3 @@ class Game:
         else:
             print("Unknown command")
     
-    def clear_console(self):
-        os.system('cls' if os.name == 'nt' else 'clear')

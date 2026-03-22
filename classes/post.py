@@ -1,27 +1,33 @@
 from models.department import Department
 from enums.navigation import Navigation
+from utilities.clear_console import clear_console
 
 class Post (Department):
           
   def __init__(self):
-    self.depart_name = "Post"
+    self.depart_name = Navigation.POST
     self.orders = []
     
     
   def handle_commands(self, command):
-    
+    clear_console() 
     if command == "done":
         return 
     if command == "mailbox":
         self.show_mailbox()
+    else:
+       print("Unknown command")
 
   def show_mailbox(self):
-      print("+" + ("-" * 40), end="+\n")
-      print("|" +"Mailbox".upper().center(40, ' ') + '|')
-      print("+" + ("-" * 40), end="+\n")
-      print("|" +f"{self.orders}".center(40, ' ') + '|')
-      print("|" +" ".center(40, ' ') + '|')
-      print("+" + ("-" * 40), end="+")
+      print("+" + ("-" * 60), end="+\n")
+      print("|" + f"{self.depart_name.value}/Mailbox".upper().center(60, ' ') + '|')
+      print("+" + ("-" * 60), end="+\n")
+      for order in self.orders:
+        print("|" +f"{order.id} / {order.destination} / {order.destination}".center(60, ' ') + '|')
+        print("|" +f"{order.order_items}".center(60, ' ') + '|')
+        print("|" +"-".center(60, ' ') + '|')
+      print("|" +" ".center(60, ' ') + '|')
+      print("+" + ("-" * 60), end="+\n")
 
   def add_order(self, order):
       self.orders.append(order)

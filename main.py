@@ -6,11 +6,8 @@ from models.station import Station
 
 
 def main ():
-    
     game = Game(Manager(input("Yor name:")), Post(), Warehouse(), Station)
     game.start_game()
 
 if __name__ == "__main__":
     main()
-
-print("Tere")

@@ -22,4 +22,3 @@ class Station():
             order.order_create()
 
             self.mailbox.add_order(order)
-            print("\n New order arrived!")
