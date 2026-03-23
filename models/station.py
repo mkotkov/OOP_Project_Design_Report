@@ -7,7 +7,7 @@ from models.order import Order
 
 class Station():
     def __init__(self, post):
-        self.mailbox = post
+        self.post = post
         self.running = True
 
     def start(self):
@@ -21,4 +21,4 @@ class Station():
             order = Order()
             order.order_create()
 
-            self.mailbox.add_order(order)
+            self.post.add_order(order)

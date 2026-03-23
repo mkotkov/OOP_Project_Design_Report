@@ -15,7 +15,6 @@ class Manager:
     def set_location(self, location: Navigation):
         self._location = location
     
-    
     def choose_order(self, order):
         self.orders.append(order)
 

@@ -1,6 +1,7 @@
 import os
 from enums.navigation import Navigation, DEPARTMENTS
 from utilities.clear_console import clear_console
+from utilities.label_print import label_print
 
 
 class Game:
@@ -17,27 +18,20 @@ class Game:
         
 
     def start_game(self):
+        clear_console() 
         self.station.start()
         print(f"Hello {self.manager.name}")
         
-        # self.problem = 0
-        # self.reputation = 100
-
         while True:
             self.navigation()
 
     def navigation(self):
-
-
-
         command = input("> ").lower()
         point = DEPARTMENTS.get(command) 
         if command in DEPARTMENTS:
-            clear_console() 
+            clear_console()
             self.manager.set_location(point)
-            print("+" + ("-" * 40), end="+\n")
-            print("|" + self.manager.location.value.upper().center(40, ' ') + '|')
-            print("+" + ("-" * 40), end="+\n")
+            label_print(self.manager.location.value.upper(), 40)
         else:
             self.handle_location_command(command)
     
