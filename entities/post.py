@@ -1,3 +1,4 @@
+from core.controller import Controller
 from core.department import Department
 from enums.config import Config
 from enums.locations import Locations
@@ -22,14 +23,14 @@ class Post (Department):
         for i, order in enumerate(self.orders):
             if order.id == id:
                 return self.orders.pop(i)
-        return None
     
-    def check(self, order):
-        order.check_post = True
-        print("Check was done!")
+    def check(self, id: int, orders: list):
+        for order in orders:
+            if order.id == id:
+                order.lst_check[0] = True
 
 
-class PostController:
+class PostController(Controller):
    
     def __init__(self, post):
         self.post = post
@@ -37,9 +38,12 @@ class PostController:
   
     def handle_commands(self, command):
         label_print(self.post.depart_name.value)
-        if command == "done":
-            return 
-        
+        id = int(command.split(" ")[-1])
+
+        if command.startswith("check"):
+            id = int(command.split(" ")[-1])
+            self.post.check(id, self.post.manager_orders)
+
         elif command == "mailbox":
             self.mailbox.show_mailbox()
 
@@ -52,6 +56,7 @@ class PostController:
 
 
 class PostMailbox:
+
     def __init__(self, orders) -> None:
         self.depart_name = Locations.POST
         self.cmd = PostController
@@ -63,5 +68,4 @@ class PostMailbox:
             print("|" +f"{order.id} / {order.status} / {order.destination}".center(Config.LABELE_SIZE.value, ' ') + '|')
             print("|" +f"{order.order_items}".center(Config.LABELE_SIZE.value, ' ') + '|')
             print("|" +"-".center(Config.LABELE_SIZE.value, ' ') + '|')
-
         print("+" + ("-" * Config.LABELE_SIZE.value), end="+\n")

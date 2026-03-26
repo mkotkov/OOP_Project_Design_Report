@@ -18,12 +18,19 @@ class TestOrder(unittest.TestCase):
     def test_amount_positive(self):
         order = Order()
         order.order_create()
-
         amount = list(order.order_items.values())[0]
-
         print("Test_amount_positive: ITEMS = " + f"{amount}")
         self.assertGreater(amount, 0)
 
+    def test_lst_check(self):
+        order = Order()
+        order.order_create()
+        amount = 0
+        for i in range(len(order.lst_check)):
+            order.lst_check[i] = True
+        amount = sum(order.lst_check)
+        print("Test_lst_check:" + f"{amount}")
+        self.assertEqual(amount, 3)
 
 if __name__ == "__main__":
     unittest.main()

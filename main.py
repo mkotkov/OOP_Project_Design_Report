@@ -3,11 +3,16 @@ from game.game import Game
 from entities.post import Post
 from core.manager import Manager
 from core.station import Station
+from utils.label_print import label_print
 
 
 def main ():
-    game = Game(Manager(input("Yor name:")), Post, Warehouse(), Station)
-    game.start_game()
+    label_print("Simulator of nothing")
+    game = Game(Manager, Post, Warehouse(), Station)
+    try:
+        game.start_game()
+    except (KeyboardInterrupt):
+       return label_print("game finished")
 
 if __name__ == "__main__":
     main()

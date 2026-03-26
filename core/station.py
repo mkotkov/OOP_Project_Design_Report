@@ -4,7 +4,6 @@ import time
 
 from core.order import Order
 
-
 class Station():
     def __init__(self, post):
         self.post = post
