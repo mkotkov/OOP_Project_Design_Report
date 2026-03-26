@@ -3,9 +3,8 @@ import random
 
 from enums.item_types import ItemType
 
-
 @dataclass
-class OrderPropertys:
+class OrderProperties:
     id: int = 0   
     destination: str = ""
     status: str = "NEW"
@@ -13,7 +12,7 @@ class OrderPropertys:
     order_items: dict = field(default_factory=dict)
 
 
-class Order(OrderPropertys):
+class Order(OrderProperties):
 
     def order_create(self):
        self.id = random.randint(1, 100)

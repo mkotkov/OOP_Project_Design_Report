@@ -2,7 +2,7 @@ import random
 import threading
 import time
 
-from models.order import Order
+from core.order import Order
 
 
 class Station():

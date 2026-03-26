@@ -1,5 +1,5 @@
 import unittest
-from models.order import Order
+from core.order import Order
 
 class TestOrder(unittest.TestCase):
 
