@@ -8,21 +8,20 @@ from utils.label_print import label_print
 class Post (Department):
     def __init__(self, manager_orders) -> None:
         self.manager_orders = manager_orders
-        self.orders = []
-        tmp = PostController
-        super().__init__(Locations.POST, tmp)
+        self._local_orders = []
+        super().__init__(Locations.POST, PostController)
         
     @property
-    def get_orders(self):
-        return self.orders
+    def orders(self):
+        return self._local_orders
 
     def add_order(self, order):
-        self.orders.append(order)
+        self._local_orders.append(order)
 
     def take_order(self, id: int):
-        for i, order in enumerate(self.orders):
+        for i, order in enumerate(self._local_orders):
             if order.id == id:
-                return self.orders.pop(i)
+                return self._local_orders.pop(i)
     
     def check(self, id: int, orders: list):
         for order in orders:
@@ -38,17 +37,17 @@ class PostController(Controller):
   
     def handle_commands(self, command):
         label_print(self.post.depart_name.value)
-        id = int(command.split(" ")[-1])
+        id: int = 0
+        if len(command.split()) > 1:
+            id = int(command.split(" ")[-1])
 
         if command.startswith("check"):
-            id = int(command.split(" ")[-1])
             self.post.check(id, self.post.manager_orders)
 
         elif command == "mailbox":
             self.mailbox.show_mailbox()
 
         elif command.startswith("take"):
-            id = int(command.split(" ")[-1])
             self.post.manager_orders.append(self.post.take_order(id))
 
         else:

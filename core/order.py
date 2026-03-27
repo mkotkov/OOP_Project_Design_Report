@@ -10,6 +10,7 @@ class OrderProperties:
     status: str = "NEW"
     lst_check = [False, False, False]
     order_items: dict = field(default_factory=dict)
+    added_items: dict = field(default_factory=dict)
 
 class Order(OrderProperties):
 

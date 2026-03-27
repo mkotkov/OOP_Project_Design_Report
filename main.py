@@ -8,7 +8,7 @@ from utils.label_print import label_print
 
 def main ():
     label_print("Simulator of nothing")
-    game = Game(Manager, Post, Warehouse(), Station)
+    game = Game(Manager, Post, Warehouse, Station)
     try:
         game.start_game()
     except (KeyboardInterrupt):

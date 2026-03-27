@@ -13,7 +13,7 @@ class Manager:
         return self._location
     
     @property
-    def get_orders(self):
+    def orders(self):
         return self._orders
 
     def set_location(self, location: Locations):

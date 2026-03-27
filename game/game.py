@@ -1,4 +1,3 @@
-import os
 from core.controller import Controller
 from enums.actions import Actions
 from enums.locations import Locations, DEPARTMENTS
@@ -7,22 +6,33 @@ from utils.label_print import label_print
 from dataclasses import dataclass
 
 @dataclass
-class GameProperties:
-    orders_count = 0
-    completed_orders = 0
-    failed_orders = 0
-    reputation = 0
+class GameState:
+    def __init__(self):
+        self.orders_count: int = 0
+        self.completed_orders: int = 0
+        self.failed_orders: int = 0
+        self.reputation: int = 0
 
+
+class Game:
     def __init__(self, manager, post, warehouse, stations):
-        self.manager = manager(input("Yor name:"))
-        self.orders = self.manager.get_orders
+        self.states = GameState()
+        self.manager = manager(input("Yor name:").strip())
+        self.orders = self.manager.orders
+                
         self.post = post(self.orders)
-        self.warehause = warehouse
+        self.warehouse = warehouse(self.orders)
         self.station = stations(self.post)
+       
+        self.departments = {
+            Locations.POST: self.post,
+            Locations.WAREHOUSE: self.warehouse,
+            Locations.PORT: self.station
+        }
+
         self.controller = GameController(self)
+       
         self.__str__()
-        
-class Game(GameProperties):    
 
     def __str__(self) -> str:
         return f"Hello {self.manager.name}"
@@ -30,32 +40,43 @@ class Game(GameProperties):
     def start_game(self):
         self.station.start()     
         while True:
-            self.controller.navigation
+            self.controller.navigation()
+
 
 class GameController(Controller):
     def __init__(self, game) -> None:
         self.game = game
+        self.current_controller = self.get_current_controller()
 
-    @property
+    def get_current_controller(self):
+        location = self.game.manager.location
+        department = self.game.departments.get(location)
+        return department.controller if department else None
+
     def navigation(self):
-
         command = input("> ").lower()
-        location = DEPARTMENTS.get(command) 
-        
-        if command == Actions.ORDERS.value:
-             print(f"Orders: {self.game.orders}")
-        elif command in DEPARTMENTS:
-                clear_console()
-                self.game.manager.set_location(location)
-                label_print(self.game.manager.location.value.upper())
-        else:
-                self.handle_commands(command)
-    
 
-    def handle_commands(self, command):
-        if self.game.manager.location == Locations.POST:
-            self.game.post.controller.handle_commands(command)
-        elif self.game.manager.location == Locations.PORT:
-            pass  
+        if command == Actions.ORDERS.value:
+            print(f"Orders: {self.game.orders}")
+            return
+
+        if command in DEPARTMENTS:
+            self.handle_commands(command)
+            return
+
+        if self.current_controller:
+            self.current_controller.handle_commands(command)
         else:
-            print("Unknown command")
+            print("No controller for this location")
+
+    def handle_commands(self, command: str):
+        location = DEPARTMENTS[command]
+        self.game.manager.set_location(location)
+        
+        clear_console()
+        label_print(self.game.manager.location.value.upper())
+
+        self.current_controller = self.get_current_controller()
+
+        
+

@@ -25,11 +25,12 @@ class TestOrder(unittest.TestCase):
     def test_lst_check(self):
         order = Order()
         order.order_create()
-        amount = 0
+        amount = sum(order.lst_check)
+        print("Test_lst_check before:" + f"{amount}")
         for i in range(len(order.lst_check)):
             order.lst_check[i] = True
         amount = sum(order.lst_check)
-        print("Test_lst_check:" + f"{amount}")
+        print("Test_lst_check after:" + f"{amount}")
         self.assertEqual(amount, 3)
 
 if __name__ == "__main__":
