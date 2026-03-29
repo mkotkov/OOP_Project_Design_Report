@@ -9,3 +9,7 @@ class Department(ABC):
     @abstractmethod
     def check(self, id: int, orders: list):
         ...
+    
+    @abstractmethod
+    def show_help(self):
+        ...

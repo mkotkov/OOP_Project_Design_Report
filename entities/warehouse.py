@@ -27,6 +27,17 @@ class Warehouse(Department):
                     return True
         return False
     
+    def show_help(self):
+        print("""
+        Commands:
+
+        - items               → show available resources in storage
+              
+        - add <order_id>      → add resources to order
+            *(you will be prompted to enter item and amount)*
+              
+        - check <order_id>    → confirm warehouse stage for order
+        """)
 
     def check(self, id: int, orders: list):
         for order in orders:
@@ -57,7 +68,8 @@ class WarehouseController(Controller):
                 return
 
             self.warehouse.check(id, self.warehouse.manager_orders)
-
+        elif command == "helpl":
+            self.warehouse.show_help()
         elif command.startswith("add"):
 
             if not self.warehouse.manager_orders:

@@ -1,5 +1,5 @@
 from core.controller import Controller
-from enums.actions import Actions
+from enums.actions import ACTIONS, Actions
 from enums.config import Config
 from enums.locations import Locations, DEPARTMENTS
 from utils.clear_console import clear_console
@@ -32,6 +32,7 @@ class Game:
             Locations.PORT: self.port
         }
 
+
         self.controller = GameController(self)
        
         self.__str__()
@@ -63,6 +64,12 @@ class GameController(Controller):
     def __init__(self, game) -> None:
         self.game = game
         self.current_controller = self.get_current_controller()
+        
+        self.commands = {
+            Actions.ORDERS.value: self.show_orders,
+            Actions.STATES.value: self.show_states,
+            Actions.HELP.value: self.show_help,
+        }
 
     def get_current_controller(self):
         location = self.game.manager.location
@@ -72,15 +79,10 @@ class GameController(Controller):
     def navigation(self):
         command = input("> ").lower()
 
-        if command == Actions.ORDERS.value:
-            print(f"Orders: {self.game.orders}")
+        if command in self.commands:
+            self.commands[command]()
             return
-
-        if command == Actions.STATES.value:
-            print(f"GAME STATES:")
-            print(f"Completed:{self.game.states.completed_orders}\nFailed {self.game.states.failed_orders}")
-            return
-
+    
         if command in DEPARTMENTS:
             self.handle_commands(command)
             return
@@ -99,5 +101,24 @@ class GameController(Controller):
 
         self.current_controller = self.get_current_controller()
 
+    def show_states(self):
+        print("GAME STATES:")
+        print(f"Completed:{self.game.states.completed_orders}")
+        print(f"Failed {self.game.states.failed_orders}")
+    
+    def show_orders(self):
+        print(f"Orders: {self.game.orders}")
         
+    def show_help(self):
+        print("""
+        Commands:
+        - orders    → show orders
+        - states    → show states
+        - helpl    → show command for location
+        GO TO LOCATION
+        - office
+        - post
+        - port
+        - warehouse
+        """)
 

@@ -31,6 +31,14 @@ class Post (Department):
                 print("Check!")
             else:
                 print(f"Order {id} is not fined!")
+    
+    def show_help(self):
+        print("""
+        Commands:
+        - mailbox           → show all available orders
+        - take <order_id>   → take order from mailbox to your manager
+        - check <order_id>  → confirm post stage for order
+        """)
 
 
 class PostController(Controller):
@@ -47,7 +55,10 @@ class PostController(Controller):
 
         if command.startswith("check"):
             self.post.check(id, self.post.manager_orders)
-
+        
+        elif command == "helpl":
+            self.post.show_help()
+        
         elif command == "mailbox":
             self.mailbox.show_mailbox()
 
@@ -70,3 +81,4 @@ class PostMailbox:
             self.orders,
             width=Config.LABELE_SIZE.value
         )
+

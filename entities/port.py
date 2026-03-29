@@ -76,6 +76,14 @@ class Port(Department):
             else:
                 print(f"Order {id} is not fined!")
 
+    def show_help(self):
+        print("""
+        Commands:
+        - transports         → show ships
+        - buy ship <size>    → create new ship
+        - send <order id> <transport id>  → send order
+        - check <order id>   → confirm stage
+        """)
 
 class PortController(Controller):
     def __init__(self, port):
@@ -90,11 +98,14 @@ class PortController(Controller):
         if len(command.split()) > 1 and command.split(" ")[-1].isdigit():
             id = int(command.split(" ")[-1])
 
-        if command.startswith("check"):
+        elif command.startswith("check"):
             self.port.check(id, self.port.manager_orders)
         
         elif command == "transports":
             self.dock.show_ships()
+
+        elif command == "helpl":
+            self.port.show_help()
         
         elif command.startswith("send"):
             parts = command.split()
