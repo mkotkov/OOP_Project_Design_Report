@@ -17,6 +17,7 @@ class Warehouse(Department):
 
         super().__init__(Locations.WAREHOUSE, WarehouseController)
 
+    
     def take_item(self, order_id, item, amount):
         for order in self.manager_orders:
             if order.id == order_id:
@@ -25,6 +26,16 @@ class Warehouse(Department):
                     order.added_items[item] = amount
                     return True
         return False
+    
+
+    def check(self, id: int, orders: list):
+        for order in orders:
+            if order.id == id:
+                order.lst_check[1] = True
+                print("Check!")
+            else:
+                print(f"Order {id} is not fined!")
+
 
 
 class WarehouseController(Controller):
@@ -33,8 +44,21 @@ class WarehouseController(Controller):
         
     def handle_commands(self, command):
         label_print(self.warehouse.depart_name.value)
+        id: int = 0
+        if len(command.split()) > 1:
+            id = int(command.split(" ")[-1])
+        
+        if command.startswith("check"):
 
-        if command.startswith("add"):
+            try:
+                order_id = int(command.split()[-1])
+            except (ValueError, IndexError):
+                print("Invalid command")
+                return
+
+            self.warehouse.check(id, self.warehouse.manager_orders)
+
+        elif command.startswith("add"):
 
             if not self.warehouse.manager_orders:
                 print("You don't have orders")

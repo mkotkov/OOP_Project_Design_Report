@@ -2,11 +2,13 @@ from abc import ABC, abstractmethod
 
 class Transport(ABC):
 
-    def __init__(self, transport_name = "", space = 10) -> None:
-        self.transport_id:int = 0
+    def __init__(self, transport_name, space=10, speed=10):
+        self.transport_id:int
         self.transport_name:str = transport_name
-        self.space:int = space
+        self.space = []
+        self.space_lim:int  = space
+        self.speed:int = speed
 
-    @abstractmethod
-    def handle_commands(self, command:str):
-        ...
+    def __str__(self):
+        return f"#{self.transport_id} / {self.transport_name} / Speed: {self.space_lim}"
+    

@@ -1,5 +1,6 @@
 from core.controller import Controller
 from enums.actions import Actions
+from enums.config import Config
 from enums.locations import Locations, DEPARTMENTS
 from utils.clear_console import clear_console
 from utils.label_print import label_print
@@ -12,7 +13,6 @@ class GameState:
         self.orders_count: int = 0
         self.completed_orders: int = 0
         self.failed_orders: int = 0
-        self.reputation: int = 0
 
 
 class Game:
@@ -20,16 +20,16 @@ class Game:
         self.states = GameState()
         self.manager = manager(input("Yor name:").strip())
         self.orders = self.manager.orders
-                
         self.post = post(self.orders)
+        self.station = stations(self.post, self.states)     
+        self.port = port(self.orders, self.station)
+
         self.warehouse = warehouse(self.orders)
-        self.port = port(self.orders)
-        self.station = stations(self.post)
-       
+            
         self.departments = {
             Locations.POST: self.post,
             Locations.WAREHOUSE: self.warehouse,
-            Locations.PORT: self.station
+            Locations.PORT: self.port
         }
 
         self.controller = GameController(self)
@@ -42,10 +42,24 @@ class Game:
     def start_game(self):
         self.station.start()     
         while True:
+            if self.states.failed_orders >= Config.IS_LOSE.value:
+                label_print("YOU LOSE")
+                print("You should have been better.")
+                print(f"Completed:{self.states.completed_orders}\nFailed {self.states.failed_orders}")
+                break
+            
+            if self.states.completed_orders >= Config.IS_WIN.value:
+                label_print("YOU WIN")
+                print("It's possible that everyone survived, but that's not certain.")
+                print(f"Completed:{self.states.completed_orders}\nFailed {self.states.failed_orders}")
+                break
+
             self.controller.navigation()
 
+            
 
 class GameController(Controller):
+
     def __init__(self, game) -> None:
         self.game = game
         self.current_controller = self.get_current_controller()
@@ -60,6 +74,11 @@ class GameController(Controller):
 
         if command == Actions.ORDERS.value:
             print(f"Orders: {self.game.orders}")
+            return
+
+        if command == Actions.STATES.value:
+            print(f"GAME STATES:")
+            print(f"Completed:{self.game.states.completed_orders}\nFailed {self.game.states.failed_orders}")
             return
 
         if command in DEPARTMENTS:

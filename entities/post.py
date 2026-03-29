@@ -28,6 +28,9 @@ class Post (Department):
         for order in orders:
             if order.id == id:
                 order.lst_check[0] = True
+                print("Check!")
+            else:
+                print(f"Order {id} is not fined!")
 
 
 class PostController(Controller):
@@ -59,7 +62,6 @@ class PostMailbox:
 
     def __init__(self, orders) -> None:
         self.depart_name = Locations.POST
-        self.cmd = PostController
         self.orders = orders
         
     def show_mailbox(self):

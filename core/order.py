@@ -29,4 +29,4 @@ class Order(OrderProperties):
     def generate_items(self):
         item = random.choice(list(ItemType))
         amount = random.randint(1, 10)
-        self.order_items[item] = amount
+        self.order_items[item.value] = amount
