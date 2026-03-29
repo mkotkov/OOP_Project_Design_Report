@@ -13,7 +13,10 @@ class OrderProperties:
     added_items: dict = field(default_factory=dict)
 
 class Order(OrderProperties):
-
+    
+    def __str__(self):
+        return f"{self.id} / {self.status} / {self.destination}\n{self.order_items}"
+    
     def order_create(self):
        self.id = random.randint(1, 100)
        self.destination = self.create_description()

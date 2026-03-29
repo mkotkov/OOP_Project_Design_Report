@@ -34,13 +34,12 @@ class WarehouseController(Controller):
     def handle_commands(self, command):
         label_print(self.warehouse.depart_name.value)
 
-      
-
         if command.startswith("add"):
+
             if not self.warehouse.manager_orders:
                 print("You don't have orders")
                 return
-
+            
             try:
                 order_id = int(command.split()[-1])
             except ValueError:
@@ -48,9 +47,9 @@ class WarehouseController(Controller):
                 return
 
             while True:
-                item = input(f"Item for order #{order_id}: ").strip()
+                item = input(f"Item for order #{order_id}: ").strip().capitalize()
 
-                if item == "done":
+                if item == "Done":
                     break
 
                 try:

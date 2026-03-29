@@ -15,6 +15,7 @@ class Station():
 
     def run(self):
         while self.running:
+            
             time.sleep(random.randint(5, 10))
 
             order = Order()

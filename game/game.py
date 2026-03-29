@@ -5,6 +5,7 @@ from utils.clear_console import clear_console
 from utils.label_print import label_print
 from dataclasses import dataclass
 
+
 @dataclass
 class GameState:
     def __init__(self):
@@ -15,13 +16,14 @@ class GameState:
 
 
 class Game:
-    def __init__(self, manager, post, warehouse, stations):
+    def __init__(self, manager, post, warehouse,port, stations):
         self.states = GameState()
         self.manager = manager(input("Yor name:").strip())
         self.orders = self.manager.orders
                 
         self.post = post(self.orders)
         self.warehouse = warehouse(self.orders)
+        self.port = port(self.orders)
         self.station = stations(self.post)
        
         self.departments = {
@@ -36,7 +38,7 @@ class Game:
 
     def __str__(self) -> str:
         return f"Hello {self.manager.name}"
-
+    
     def start_game(self):
         self.station.start()     
         while True:

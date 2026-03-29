@@ -2,6 +2,7 @@ from core.controller import Controller
 from core.department import Department
 from enums.config import Config
 from enums.locations import Locations
+from utils.list_print import list_print
 from utils.label_print import label_print
 
 
@@ -63,8 +64,7 @@ class PostMailbox:
         
     def show_mailbox(self):
         label_print(f"{self.depart_name.value} / mailbox", Config.LABELE_SIZE.value)
-        for order in self.orders:
-            print("|" +f"{order.id} / {order.status} / {order.destination}".center(Config.LABELE_SIZE.value, ' ') + '|')
-            print("|" +f"{order.order_items}".center(Config.LABELE_SIZE.value, ' ') + '|')
-            print("|" +"-".center(Config.LABELE_SIZE.value, ' ') + '|')
-        print("+" + ("-" * Config.LABELE_SIZE.value), end="+\n")
+        list_print(
+            self.orders,
+            width=Config.LABELE_SIZE.value
+        )
