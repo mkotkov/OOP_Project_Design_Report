@@ -10,5 +10,5 @@ class Transport(ABC):
         self.speed:int = speed
 
     def __str__(self):
-        return f"#{self.transport_id} / {self.transport_name} / Speed: {self.space_lim}"
+        return f"#{self.transport_id} | {self.transport_name} | Space: {self.space_lim} | Speed: {self.speed}"
     

@@ -95,10 +95,11 @@ class PortController(Controller):
         label_print(self.port.depart_name.value)
         
         id: int = 0
+
         if len(command.split()) > 1 and command.split(" ")[-1].isdigit():
             id = int(command.split(" ")[-1])
 
-        elif command.startswith("check"):
+        if command.startswith("check"):
             self.port.check(id, self.port.manager_orders)
         
         elif command == "transports":

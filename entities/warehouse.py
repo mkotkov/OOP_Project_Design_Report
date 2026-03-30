@@ -56,7 +56,7 @@ class WarehouseController(Controller):
     def handle_commands(self, command):
         label_print(self.warehouse.depart_name.value)
         id: int = 0
-        if len(command.split()) > 1:
+        if len(command.split()) > 1 and command.split(" ")[-1].isdigit():
             id = int(command.split(" ")[-1])
         
         if command.startswith("check"):
