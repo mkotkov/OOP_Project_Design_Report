@@ -37,7 +37,6 @@ class TestWarehouse(unittest.TestCase):
         self.assertFalse(result)
         self.assertEqual(self.warehouse.storage["Wood"], 50)
 
-
 class TestWarehouseController(unittest.TestCase):
 
     def setUp(self):
@@ -89,7 +88,6 @@ class TestWarehouseController(unittest.TestCase):
         self.controller.handle_commands("random")
 
         mock_print.assert_called_with("Unknown command")
-
 
 if __name__ == "__main__":
     unittest.main()

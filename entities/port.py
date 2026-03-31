@@ -144,7 +144,6 @@ class PortController(Controller):
         else:
             print("Unknown command")
 
-
 class Dock:
     def __init__(self, transp_dict):
         self.transp_dict = transp_dict

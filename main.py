@@ -1,6 +1,5 @@
 from game.game import Game
 from core.manager import Manager
-
 from entities.post import Post
 from entities.warehouse import Warehouse
 from entities.port import Port

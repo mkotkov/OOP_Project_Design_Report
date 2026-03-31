@@ -10,16 +10,16 @@ from game.game import GameController
 class TestGameController(unittest.TestCase):
 
     def setUp(self):
-        # 🔹 Mock manager
+        # Mock manager
         self.manager = MagicMock()
         self.manager.location = Locations.POST
 
-        # 🔹 Mock department + controller
+        # Mock department + controller
         self.department_controller = MagicMock()
         self.department = MagicMock()
         self.department.controller = self.department_controller
 
-        # 🔹 Mock game
+        # Mock game
         self.game = MagicMock()
         self.game.manager = self.manager
         self.game.departments = {

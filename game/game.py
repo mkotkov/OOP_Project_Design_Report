@@ -58,7 +58,6 @@ class Game:
             self.controller.navigation()
 
             
-
 class GameController(Controller):
 
     def __init__(self, game) -> None:
