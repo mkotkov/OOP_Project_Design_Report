@@ -3,8 +3,8 @@ from core.controller import Controller
 from core.department import Department
 from entities.ship import Ship
 from enums.locations import Locations
-from utils.label_print import label_print
 from enums.config import Config
+from utils.label_print import label_print
 from utils.list_print import list_print
 
 class Port(Department):
