@@ -1,8 +1,6 @@
 # Logistics simulation game
-### OOP Project Design Report
 
-**Student**: Maksym Kotkov
-**Project Title**: Order Manager
+Maksym Kotkov
 **Date:** Spring 2026
 
 ## 1. Introduction
