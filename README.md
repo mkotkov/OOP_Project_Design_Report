@@ -1,7 +1,6 @@
 # Logistics simulation game
 
 Maksym Kotkov
-**Date:** Spring 2026
 
 ## 1. Introduction
 
